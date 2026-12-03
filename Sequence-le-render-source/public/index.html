@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Three daily sequences. Find the pattern and guess what comes next.">
+  <title>Sequence.le — The daily sequence game</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Sequence.le home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        Sequence<span>.le</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button type="button" class="nav-link" data-open="rules"><span class="help-icon" aria-hidden="true">?</span><span>How to play</span></button>
+        <button type="button" class="nav-link" id="history-button" hidden>History</button>
+        <button type="button" class="nav-link" id="admin-button" hidden>Admin</button>
+        <button type="button" class="button header-account" id="account-button">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <section id="game-view">
+      <div class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> Daily puzzle <span class="divider"></span> <time id="puzzle-date"></time></div>
+        <h1>What comes fourth<span>?</span></h1>
+        <p>Spot the pattern. Guess the fourth tile.</p>
+      </div>
+      <div class="game-layout">
+        <section class="board paper" id="board" aria-label="Puzzle board">
+          <p class="loading">Loading today’s puzzle…</p>
+        </section>
+        <aside class="game-aside" aria-label="Score and tips">
+          <section class="scorecard" id="scorecard" aria-label="Today's score"></section>
+          <section class="tip paper">
+            <div class="tip-mark" aria-hidden="true">?</div>
+            <div><h2>Trust your first guess</h2><p>Get it on the first clue for 5 points. Need another clue? Pass or take a guess.</p></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="admin-view" hidden aria-label="Puzzle editor"></section>
+    <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="foot-brand">Sequence.le</span><span id="reset-note">A new puzzle every day</span></div>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" aria-label="Close dialog">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

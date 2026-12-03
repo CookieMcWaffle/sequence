@@ -1,0 +1,12 @@
+{
+  "name": "sequence-le",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "admin": "node manage.mjs"
+  }
+}
